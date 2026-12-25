@@ -1,0 +1,22 @@
+{
+ "data": [
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-02T00:00:00Z",
+   "startTime": "2026-12-01T23:30:00Z",
+   "settlementDate": "2026-12-01",
+   "settlementPeriod": 48,
+   "fuelType": "BIOMASS",
+   "generation": 833
+  },
+  {
+   "dataset": "FUELHH",
+   "publishTime": "2026-12-02T00:00:00Z",
+   "startTime": "2026-12-01T23:30:00Z",
+   "settlementDate": "2026-12-01",
+   "settlementPeriod": 48,
+   "fuelType": "CCGT",
+   "generation": 6787
+  }
+ ]
+}

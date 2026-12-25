@@ -1,0 +1,24 @@
+{
+ "data": [
+  {
+   "dataset": "INTOUTHH",
+   "publishTime": "2026-12-03T00:00:00Z",
+   "startTime": "2026-12-02T23:30:00Z",
+   "settlementDate": "2026-12-02",
+   "settlementDateTimezone": "Europe/London",
+   "settlementPeriod": 48,
+   "interconnectorName": "Eleclink (INTELEC)",
+   "generation": -92
+  },
+  {
+   "dataset": "INTOUTHH",
+   "publishTime": "2026-12-03T00:00:00Z",
+   "startTime": "2026-12-02T23:30:00Z",
+   "settlementDate": "2026-12-02",
+   "settlementDateTimezone": "Europe/London",
+   "settlementPeriod": 48,
+   "interconnectorName": "Ireland(East-West)",
+   "generation": -306
+  }
+ ]
+}

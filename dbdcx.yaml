@@ -1,0 +1,46 @@
+name: elexon
+title: "Elexon: British Electricity"
+description: >
+  The half-hourly electricity generation by fuel and the interconnector flows of Great Britain, from Elexon.
+version: 0.0.1
+logo:
+  light_theme: logo/light.svg
+  dark_theme: logo/dark.svg
+  monochrome: logo/monochrome.svg
+
+functions:
+  - name: elexon_interconnector_flows
+    kind: table
+    description: "GB electricity interconnector flows."
+    parameters:
+      - name: start_date
+        type: varchar
+      - name: end_date
+        type: varchar
+
+  - name: elexon_generation_by_fuel
+    kind: table
+    description: "GB half-hourly generation by fuel type."
+    parameters:
+      - name: start_date
+        type: varchar
+      - name: end_date
+        type: varchar
+
+examples:
+  - title: "GB electricity interconnector flows"
+    description: The first 10 rows.
+    function: elexon_interconnector_flows
+    statements:
+      - |
+        SELECT *
+        FROM elexon_interconnector_flows('2026-12-01', '2026-12-02')
+        LIMIT 10
+  - title: "GB half-hourly generation by fuel type"
+    description: The first 10 rows.
+    function: elexon_generation_by_fuel
+    statements:
+      - |
+        SELECT *
+        FROM elexon_generation_by_fuel('2026-12-01', '2026-12-01')
+        LIMIT 10
