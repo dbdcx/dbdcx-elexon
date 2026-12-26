@@ -14,18 +14,18 @@ functions:
     description: "GB electricity interconnector flows."
     parameters:
       - name: start_date
-        type: varchar
+        type: date
       - name: end_date
-        type: varchar
+        type: date
 
   - name: elexon_generation_by_fuel
     kind: table
     description: "GB half-hourly generation by fuel type."
     parameters:
       - name: start_date
-        type: varchar
+        type: date
       - name: end_date
-        type: varchar
+        type: date
 
 examples:
   - title: "GB electricity interconnector flows"

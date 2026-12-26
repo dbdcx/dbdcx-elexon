@@ -5,7 +5,9 @@ use std::cell::RefCell;
 use std::sync::LazyLock;
 
 use dbdcx::arrow_array::cast::AsArray;
+use dbdcx::arrow_array::types::{Date32Type, TimestampMicrosecondType};
 use dbdcx::arrow_array::{Array, RecordBatch};
+use dbdcx::arrow_schema::DataType;
 use dbdcx_driver::{Argument, Call, Extension, Host, HttpRequest, HttpResponse, Kind, Output, Result};
 
 static EXTENSION: LazyLock<Extension> = LazyLock::new(|| {
@@ -78,7 +80,19 @@ fn column(output: &Output, name: &str) -> Vec<String> {
             if column.is_null(row) {
                 "NULL".to_owned()
             } else {
-                column.as_string::<i32>().value(row).to_owned()
+                match column.data_type() {
+                    DataType::Timestamp(_, _) => column
+                        .as_primitive::<TimestampMicrosecondType>()
+                        .value_as_datetime(row)
+                        .unwrap()
+                        .to_string(),
+                    DataType::Date32 => column
+                        .as_primitive::<Date32Type>()
+                        .value_as_date(row)
+                        .unwrap()
+                        .to_string(),
+                    _ => column.as_string::<i32>().value(row).to_owned(),
+                }
             }
         };
         (0..batch.num_rows()).map(value).collect::<Vec<_>>()
@@ -111,7 +125,7 @@ fn reads_elexon_interconnector_flows() {
         "elexon_interconnector_flows.json",
         &[
             ("interconnectorName", &["Eleclink (INTELEC)", "Ireland(East-West)"]),
-            ("startTime", &["2026-12-02T23:30:00Z", "2026-12-02T23:30:00Z"]),
+            ("startTime", &["2026-12-02 23:30:00", "2026-12-02 23:30:00"]),
             ("settlementDate", &["2026-12-02", "2026-12-02"]),
         ],
     );
@@ -126,7 +140,7 @@ fn reads_elexon_generation_by_fuel() {
         "elexon_generation_by_fuel.json",
         &[
             ("fuelType", &["BIOMASS", "CCGT"]),
-            ("startTime", &["2026-12-01T23:30:00Z", "2026-12-01T23:30:00Z"]),
+            ("startTime", &["2026-12-01 23:30:00", "2026-12-01 23:30:00"]),
             ("settlementDate", &["2026-12-01", "2026-12-01"]),
         ],
     );

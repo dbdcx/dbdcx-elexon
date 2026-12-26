@@ -30,17 +30,17 @@ SELECT * FROM elexon_interconnector_flows('2026-12-01', '2026-12-02') LIMIT 10
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `start_date` | varchar | required | first settlement date, e.g. 2026-12-01 |
-| `end_date` | varchar | required | last settlement date; at most 7 days in all |
+| `start_date` | date | required | first settlement date, e.g. 2026-12-01 |
+| `end_date` | date | required | last settlement date; at most 7 days in all |
 
 | Column | Type | |
 | --- | --- | --- |
 | `interconnectorName` | varchar | Interconnector, with its BMRS code, e.g. Eleclink (INTELEC). |
 | `generation` | double | Average flow over the settlement period, MW: positive into Great Britain (import), negative out (export). |
-| `startTime` | varchar | Start of the settlement period, ISO 8601 UTC. |
-| `settlementDate` | varchar | Settlement date, in UK local time. |
+| `startTime` | timestamp with time zone | Start of the settlement period. |
+| `settlementDate` | date | Settlement date, in UK local time. |
 | `settlementPeriod` | bigint | Half-hour of the settlement date, from 1 (00:00 to 00:30 UK local time). |
-| `publishTime` | varchar | When the value was published, ISO 8601 UTC. |
+| `publishTime` | timestamp with time zone | When the value was published. |
 
 ### elexon_generation_by_fuel
 
@@ -52,17 +52,17 @@ SELECT * FROM elexon_generation_by_fuel('2026-12-01', '2026-12-01') LIMIT 10
 
 | Argument | Type | Default | |
 | --- | --- | --- | --- |
-| `start_date` | varchar | required | first settlement date, e.g. 2026-12-01 |
-| `end_date` | varchar | required | last settlement date; at most 7 days in all |
+| `start_date` | date | required | first settlement date, e.g. 2026-12-01 |
+| `end_date` | date | required | last settlement date; at most 7 days in all |
 
 | Column | Type | |
 | --- | --- | --- |
 | `fuelType` | varchar | Fuel type, e.g. CCGT (combined-cycle gas), OCGT (open-cycle gas), NUCLEAR, WIND, NPSHYD (hydro, not pumped storage), PS (pumped storage); INT* codes are interconnectors. |
 | `generation` | double | Average output over the settlement period, MW. |
-| `startTime` | varchar | Start of the settlement period, ISO 8601 UTC. |
-| `settlementDate` | varchar | Settlement date, in UK local time. |
+| `startTime` | timestamp with time zone | Start of the settlement period. |
+| `settlementDate` | date | Settlement date, in UK local time. |
 | `settlementPeriod` | bigint | Half-hour of the settlement date, from 1 (00:00 to 00:30 UK local time). |
-| `publishTime` | varchar | When the value was published, ISO 8601 UTC. |
+| `publishTime` | timestamp with time zone | When the value was published. |
 
 ## How it reads
 
