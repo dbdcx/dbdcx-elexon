@@ -19,7 +19,6 @@ impl Source for InterconnectorFlows {
         ("settlementPeriod", Type::BigInt),
         ("publishTime", Type::Varchar),
     ];
-    const RECORDS: &'static [&'static str] = &["data"];
 
     fn url(call: &Metadata) -> Result<Url, Error> {
         Ok(
@@ -43,7 +42,6 @@ impl Source for GenerationByFuel {
         ("settlementPeriod", Type::BigInt),
         ("publishTime", Type::Varchar),
     ];
-    const RECORDS: &'static [&'static str] = &["data"];
 
     fn url(call: &Metadata) -> Result<Url, Error> {
         Ok(Url::new("https://data.elexon.co.uk/bmrs/api/v1/datasets/FUELHH")
