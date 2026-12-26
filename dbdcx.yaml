@@ -15,8 +15,10 @@ functions:
     parameters:
       - name: start_date
         type: date
+        description: The first settlement date, e.g. 2026-12-01.
       - name: end_date
         type: date
+        description: The last settlement date, at most 7 days in all.
 
   - name: elexon_generation_by_fuel
     kind: table
@@ -24,8 +26,10 @@ functions:
     parameters:
       - name: start_date
         type: date
+        description: The first settlement date, e.g. 2026-12-01.
       - name: end_date
         type: date
+        description: The last settlement date, at most 7 days in all.
 
 examples:
   - title: "GB electricity interconnector flows"
