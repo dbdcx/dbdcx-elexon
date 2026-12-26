@@ -2,7 +2,7 @@ name: elexon
 title: "Elexon: British Electricity"
 description: >
   The half-hourly electricity generation by fuel and the interconnector flows of Great Britain, from Elexon.
-version: 0.0.3
+version: 0.0.4
 logo:
   light_theme: logo/light.svg
   dark_theme: logo/dark.svg
